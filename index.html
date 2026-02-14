@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IK Cafe</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#111;
+color:white;
+scroll-behavior:smooth;
+}
+
+header{
+background:black;
+padding:15px;
+text-align:center;
+font-size:28px;
+font-weight:bold;
+color:#f4b400;
+}
+
+nav{
+text-align:center;
+background:#222;
+padding:10px;
+}
+
+nav a{
+color:white;
+margin:10px;
+text-decoration:none;
+font-weight:bold;
+}
+
+section{
+padding:30px;
+}
+
+h2{
+color:#f4b400;
+}
+
+.menu-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+}
+
+.card{
+background:#1c1c1c;
+padding:15px;
+border-radius:10px;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.card img{
+width:100%;
+border-radius:10px;
+}
+
+button{
+background:#f4b400;
+border:none;
+padding:8px 15px;
+margin-top:10px;
+cursor:pointer;
+font-weight:bold;
+border-radius:5px;
+}
+
+#adminPanel{
+display:none;
+background:#000;
+padding:20px;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:#000;
+margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>IK Cafe</header>
+
+<nav>
+<a href="#pizza">Pizza</a>
+<a href="#sandwich">Sandwich</a>
+<a href="#coffee">Coffee</a>
+<a href="#milkshake">Milkshake</a>
+<a href="#contact">Contact</a>
+<a href="#" onclick="adminLogin()">Admin</a>
+</nav>
+
+<!-- PIZZA -->
+<section id="pizza">
+<h2>Pizza</h2>
+<div class="menu-grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e">
+<h3>Margherita</h3>
+<p>₹250</p>
+<button onclick="order('Margherita Pizza')">Order</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1548365328-9f547fb0953c">
+<h3>Paneer Pizza</h3>
+<p>₹320</p>
+<button onclick="order('Paneer Pizza')">Order</button>
+</div>
+
+</div>
+</section>
+
+<!-- SANDWICH -->
+<section id="sandwich">
+<h2>Sandwich</h2>
+<div class="menu-grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af">
+<h3>Veg Sandwich</h3>
+<p>₹120</p>
+<button onclick="order('Veg Sandwich')">Order</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1550317138-10000687a72b">
+<h3>Cheese Sandwich</h3>
+<p>₹150</p>
+<button onclick="order('Cheese Sandwich')">Order</button>
+</div>
+
+</div>
+</section>
+
+<!-- COFFEE -->
+<section id="coffee">
+<h2>Coffee</h2>
+<div class="menu-grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93">
+<h3>Cold Coffee</h3>
+<p>₹180</p>
+<button onclick="order('Cold Coffee')">Order</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1498804103079-a6351b050096">
+<h3>Cappuccino</h3>
+<p>₹160</p>
+<button onclick="order('Cappuccino')">Order</button>
+</div>
+
+</div>
+</section>
+
+<!-- MILKSHAKE -->
+<section id="milkshake">
+<h2>Milkshake</h2>
+<div class="menu-grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1577801593813-8e22d26be1c6">
+<h3>Chocolate Shake</h3>
+<p>₹200</p>
+<button onclick="order('Chocolate Shake')">Order</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1589308078056-f0c7b6a2a6df">
+<h3>Strawberry Shake</h3>
+<p>₹190</p>
+<button onclick="order('Strawberry Shake')">Order</button>
+</div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2>Contact Us</h2>
+<p>📍 Pant Nagar, Ghatkopar East, Mumbai</p>
+<p>📞 +91 9876543210</p>
+
+<iframe 
+src="https://www.google.com/maps?q=Ghatkopar%20East%20Mumbai&output=embed"
+width="100%" height="250" style="border:0;">
+</iframe>
+</section>
+
+<!-- ADMIN PANEL -->
+<section id="adminPanel">
+<h2>Admin Panel</h2>
+<p>Add new item (Demo only)</p>
+<input type="text" id="itemName" placeholder="Item Name">
+<input type="number" id="itemPrice" placeholder="Price">
+<button onclick="addItem()">Add Item</button>
+<div id="newItems"></div>
+</section>
+
+<footer>
+© 2026 IK Cafe | All Rights Reserved
+</footer>
+
+<script>
+function order(item){
+window.open("https://wa.me/919876543210?text=I want to order "+item);
+}
+
+function adminLogin(){
+let pass=prompt("Enter Admin Password");
+if(pass=="1234"){
+document.getElementById("adminPanel").style.display="block";
+}else{
+alert("Wrong Password");
+}
+}
+
+function addItem(){
+let name=document.getElementById("itemName").value;
+let price=document.getElementById("itemPrice").value;
+document.getElementById("newItems").innerHTML += "<p>"+name+" - ₹"+price+"</p>";
+}
+</script>
+
+</body>
+</html>
